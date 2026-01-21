@@ -1,0 +1,30 @@
+{
+    "version" : "0.1.0",
+    "company" : "Cabo's Toys",
+    "contactEmail" : "coleen@cabostoys.com",
+    "url" : "https://cabostoys.com",
+    "tagline" : "We make fun plush and soft toys in a variety of materials for both kids and kids at heart",
+    "tos" : {
+        "products" : "Besides only listing the name of the product or service, you can help customers with their purchasing decision by providing detailed text descriptions of what you&rsquo;re selling. For physical goods, include multiple pictures and information about material, colors, and other details. This is also an important measure to protect against potential disputes: setting the right expectations up front gives your customers a clear idea of what they get for their money.",
+        "currency" : "To support international purchasers, clearly display the currency associated with the prices on your site. Listing only the currency symbol may not be enough, so be as explicit as possible when showing prices.",
+        "contact" : "Make sure your customers can find multiple contact methods on your site, including direct communication channels, such as email addresses, phone numbers, and live chat (something besides contact forms). Low-friction communication is key to providing a good customer experience and heading off misunderstandings early on, helping to avoid disputes.",
+        "fulfillment" : {
+            "text" : "<em>Businesses that have no fulfillment process, such as those that only offer in-person services or that only process charitable donations, don&rsquo;t have to include fulfillment policies.</em> Communicating clear and fair fulfillment policies builds customer trust and can protect you against disputes. For most businesses, you must clearly explain your order fulfillment policies to your customers. Some examples of policies required for many businesses include:",
+            "refund" : "Describe the conditions under which customers can receive a refund.",
+            "return" : "Describe the conditions under which customers can return purchased goods and the return process.",
+            "cancellation" : "Describe the conditions under which customers can cancel subscriptions or reservations.",
+            "shipping" : "Describe shipping methods, times, and rates, as well as eligible destinations."
+        },
+        "restrictions" : "Certain products and services are subject to restrictions. Properly disclosing any applicable restrictions and how they may impact your customers helps build trust with them.",
+        "privacy" : "Consumer data privacy is now a priority for legislation and governments around the world. Clearly explaining your website&rsquo;s privacy policy helps you both comply with privacy laws and helps your customers understand how their data is protected, used, or disclosed.",
+        "address" : "If you have a physical address, listing it on your website adds credibility for your business.",
+        "promotions" : "Clearly disclose the conditions of any promotion, discount, or trial that you offer to customers. Display a link or disclaimer text so that it&rsquo;s visible when customers agree to participate. Transparency around these conditions can help avoid confusion and disputes.",
+        "security" : "Make sure that your customers know that you comply with the PCI standards. You can learn more about what PCI compliance means for Stripe by reading about integration security. Ensure that your website (especially your payment form) uses HTTPS and other security best practices and is not susceptible to card testing. You must also explain that your customer&rsquo;s payment information is handled safely when doing business with you.",
+        "cards" : {
+            "text" : "You can reduce friction in the checkout process by displaying the brand logos of the credit cards that you accept, making it clear to customers that you accept their preferred card.",
+            "visa" : true,
+            "mastercard" : true,
+            "amex" : true
+        }
+    }
+}

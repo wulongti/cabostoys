@@ -1,0 +1,9 @@
+//this is the tos styles
+@import "../sass/variables.scss";
+
+
+.main--tos {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}

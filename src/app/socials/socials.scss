@@ -1,0 +1,258 @@
+//this is the socials styles
+@import "../sass/variables.scss";
+
+.social {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 425px;
+    margin: 0 auto;
+    justify-content: center;
+    column-gap: 10px;
+    row-gap: 10px;
+
+    &__button {
+        border: none;
+        background: none;
+    }
+
+    &__image {
+        object-fit: contain;
+    }
+
+    &__item {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+
+        &_label {
+            text-align: center;
+            color: $secondary-color;
+            font-family: $headline-copy;
+        }
+
+        &_controls {
+            position: absolute;
+            z-index: 1;
+            width: 100%;
+            top: 0;
+            opacity: 0;
+            transition: opacity 0.5s;
+
+            &-button {
+                position: absolute;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                border: 0;
+                background: $secondary-color;
+                border-radius: 5px;
+                color: white;
+                box-shadow: 0 0 5px white;
+                transition: top 0.25s;
+                padding: 2px;
+
+                &:hover {
+                    top: -2px;
+                }
+
+                &--delete {
+                    top: 0;
+                    left: 0;
+                }
+
+                &--edit {
+                    top: 0;
+                    right: 0;
+                }
+            }
+        }
+
+        &:hover .social__item_controls {
+            opacity: 1;
+        }
+    }
+
+    &__qr {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: $item-fill;
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.25s;
+
+        &--show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        &_image {
+            box-shadow: 0 0 15px $secondary-color;
+        }
+
+        &_link {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: $primary-color;
+            margin: 5px 0 15px;
+
+            &_text {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    &__form {
+        background: $box-fill;
+        padding: 15px;
+        border: 2px solid $tertiary-color;
+        border-radius: 15px;
+        margin: 0 20px 25px;
+        transition: all 0.25s;
+        opacity: 0;
+        overflow: hidden;
+        height: 0;
+
+        &--open {
+            opacity: 1;
+            height: 100%;
+            overflow: unset;
+        }
+
+        &_type {
+            grid-area: type;
+            text-align: center;
+            border-bottom: 2px solid $tertiary-color;
+            margin-bottom: 7px;
+        }
+
+        .social__button {
+            grid-area: example;
+            text-align: center;
+        }
+
+        &_section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            column-gap: 10px;
+
+            &--type {
+                margin-bottom: 15px;
+            }
+
+            &--inputs {
+                margin-bottom: 15px;
+                display: grid;
+                grid-template-areas: 
+                    'type type type'
+                    'example account account'
+                    'example name name'
+                    'example footer qr';
+            }
+
+            &--buttons {
+                position: relative; //placeholder
+            }
+        }
+
+        &_label {
+            display: flex;
+            align-items: center;
+
+            &--check {
+                cursor: pointer;
+            }
+
+            &--account {
+                grid-area: account;
+            }
+
+            &--name {
+                grid-area: name;
+            }
+
+            &--footer {
+                grid-area: footer;
+            }
+
+            &--qr {
+                grid-area: qr;
+            }
+        }
+
+        select,
+        input[type=text] {
+            border: 2px solid $tertiary-color;
+            background: white;
+            font-family: $body-copy;
+            color: $tertiary-color;
+            padding: 3px;
+            border-radius: 5px;
+            margin-left: 5px;
+        }
+
+        input[type=checkbox] {
+            opacity: 0;
+        }
+
+        &_toggle {
+            background: none;
+            border: none;
+            border-radius: 4px;
+            padding: 0;
+            width: 24px;
+            height: 22px;
+            color: $tertiary-color;
+            position: relative;
+
+            &::before {
+                content: '';
+                background: white;
+                width: 15px;
+                height: 15px;
+                position: absolute;
+                z-index: -1;
+                top: 4px;
+                left: 4px;
+            }
+        }
+
+        &_checkbox:checked + .social__form_toggle .unchecked {
+            display: none;
+        }
+
+        &_checkbox:checked + .social__form_toggle .checked {
+            display: inline-block;
+        }
+
+        &_checkbox + .social__form_toggle .checked {
+            display: none;
+        }
+
+        button.social__form_button {
+            background-color: $secondary-color;
+            color: white;
+            font-family: $headline-copy;
+            font-size: 2rem;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 10px;
+
+            &--cancel {
+                background-color: $tertiary-color;
+            }
+        }
+    }
+}

@@ -1,0 +1,177 @@
+{
+    "site": {
+        "thumb": "/images/cabo.svg",
+        "baseUrl": "",
+        "qrbg": "#D1E8C6",
+        "qrfg": "#8E67AD",
+        "qreye": "#6F9F73"
+    },
+    "vcard": {
+        "thumb": "/images/socials/contacts.svg",
+        "baseUrl": "",
+        "qrbg": "#FFFFFF",
+        "qrfg": "#476AA8",
+        "qreye": "#476AA8"
+    },
+    "bluesky": {
+        "thumb": "/images/socials/bluesky.svg",
+        "baseUrl": "https://bsky.app/profile/",
+        "qrbg": "#FFFFFF",
+        "qrfg": "#0E7DFF",
+        "qreye": "#53B3FF"
+    },
+    "Cults3D": {
+        "thumb": "/images/socials/cults3d.svg",
+        "baseUrl": "https://cults3d.com/en/users/",
+        "qrbg": "#FFFFFF",
+        "qrfg": "#822EF5",
+        "qreye": "#822EF5"
+    },
+    "Discord": {
+        "thumb": "/images/socials/discord.svg",
+        "baseUrl": "https://discordapp.com/users/",
+        "qrbg": "#FFFFFF",
+        "qrfg": "#5865F2",
+        "qreye": "#5865F2"
+    },
+    "ebay": {
+        "thumb": "/images/socials/ebay.svg",
+        "baseUrl": "https://ebay.com/str/",
+        "qrbg": "#FFFFFF",
+        "qrfg": "#000000",
+        "qreye": "#000000"
+    },
+    "Etsy": {
+        "thumb": "/images/socials/etsy.svg",
+        "baseUrl": "https://etsy.com/shop/",
+        "qrbg": "#FFFFFF",
+        "qrfg": "#F45800",
+        "qreye": "#F45800"
+    },
+    "facebook": {
+        "thumb": "/images/socials/facebook.svg",
+        "baseUrl": "https://facebook.com/",
+        "qrbg": "#FFFFFF",
+        "qrfg": "#1877F2",
+        "qreye": "#1877F2"
+    },
+    "github": {
+        "thumb": "/images/socials/github.svg",
+        "baseUrl": "https://github.com/",
+        "qrbg": "#FFFFFF",
+        "qrfg": "#000000",
+        "qreye": "#000000"
+    },
+    "Instagram": {
+        "thumb": "/images/socials/instagram.svg",
+        "baseUrl": "https://instagram.com/",
+        "qrbg": "#FFFFFF",
+        "qrfg": "#D42D80",
+        "qreye": "#F98B25"
+    },
+    "Ko-Fi": {
+        "thumb": "/images/socials/kofi.svg",
+        "baseUrl": "https://ko-fi.com/",
+        "qrbg": "#FFFFFF",
+        "qrfg": "#478DB1",
+        "qreye": "#F1464D"
+    },
+    "line": {
+        "thumb": "/images/socials/line.svg",
+        "baseUrl": "https://line.me/R/ti/p/",
+        "qrbg": "#FFFFFF",
+        "qrfg": "#00B900",
+        "qreye": "#00B900"
+    },
+    "linkedIn": {
+        "thumb": "/images/socials/linkedin.svg",
+        "baseUrl": "https://linkedin.com/in/",
+        "qrbg": "#FFFFFF",
+        "qrfg": "#117EB8",
+        "qreye": "#117EB8"
+    },
+    "MyMiniFactory": {
+        "thumb": "/images/socials/myminifactory.svg",
+        "baseUrl": "https://www.myminifactory.com/users/",
+        "qrbg": "#FFFFFF",
+        "qrfg": "#04C4A4",
+        "qreye": "#04C4A4"
+    },
+    "patreon": {
+        "thumb": "/images/socials/patreon.svg",
+        "baseUrl": "https://www.patreon.com/",
+        "qrbg": "#FFFFFF",
+        "qrfg": "#F16551",
+        "qreye": "#000000"
+    },
+    "PayPal": {
+        "thumb": "/images/socials/paypal.svg",
+        "baseUrl": "https://paypal.me/",
+        "qrbg": "#FFFFFF",
+        "qrfg": "#224F92",
+        "qreye": "#1A89C7"
+    },
+    "Snapchat": {
+        "thumb": "/images/socials/snapchat.svg",
+        "baseUrl": "https://snapchat.com/add/",
+        "qrbg": "#FFFC00",
+        "qrfg": "#000000",
+        "qreye": "#000000"
+    },
+    "SoundCloud": {
+        "thumb": "/images/socials/soundcloud.svg",
+        "baseUrl": "https://soundcloud.com/",
+        "qrbg": "#FF5500",
+        "qrfg": "#FFFFFF",
+        "qreye": "#FFFFFF"
+    },
+    "telegram": {
+        "thumb": "/images/socials/telegram.svg",
+        "baseUrl": "https://t.me/",
+        "qrbg": "#37AEE2",
+        "qrfg": "#FFFFFF",
+        "qreye": "#CCCCCC"
+    },
+    "tiktok": {
+        "thumb": "/images/socials/tiktok.svg",
+        "baseUrl": "https://www.tiktok.com/@",
+        "qrbg": "#FFFFFF",
+        "qrfg": "#000000",
+        "qreye": ["#00EEEE","#00004F","#FF0055"]
+    },
+    "tumblr": {
+        "thumb": "/images/socials/tumblr.svg",
+        "baseUrl": "https://www.tumblr.com/",
+        "qrbg": "#35465C",
+        "qrfg": "#FFFFFF",
+        "qreye": "#FFFFFF"
+    },
+    "twitch": {
+        "thumb": "/images/socials/twitch.svg",
+        "baseUrl": "https://www.twitch.tv/",
+        "qrbg": "#FFFFFF",
+        "qrfg": "#6441A4",
+        "qreye": "#6441A4"
+    },
+    "venmo": {
+        "thumb": "/images/socials/venmo.svg",
+        "baseUrl": "https://venmo.com/",
+        "qrbg": "#FFFFFF",
+        "qrfg": "#2F97CE",
+        "qreye": "#006FCB"
+    },
+    "wechat": {
+        "thumb": "/images/socials/wechat.svg",
+        "baseUrl": "weixin://dl/chat?",
+        "qrbg": "#FFFFFF",
+        "qrfg": "#2DC100",
+        "qreye": "#000000"
+    },
+    "X": {
+        "thumb": "/images/socials/twitter.svg",
+        "baseUrl": "https://x.com/",
+        "qrbg": "#FFFFFF",
+        "qrfg": "#000000",
+        "qreye": "#000000"
+    }
+}

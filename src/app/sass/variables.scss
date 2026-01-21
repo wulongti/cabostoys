@@ -1,0 +1,25 @@
+//setting color vars
+$base-color: #D1E8C6;
+$primary-color: #6F9F73;
+$secondary-color: #8E67AD;
+$tertiary-color: #5F6368;
+$box-fill: rgba(255,255,255,0.5);
+$item-fill: rgba(255,255,255,0.75);
+
+//fonts
+$body-copy: "Patrick Hand", cursive;
+$headline-copy: "Concert One", sans-serif;
+$title-copy: "Titan One", sans-serif;
+
+//text outline function
+@mixin textoutline($stroke, $color) {
+    text-shadow:
+        $stroke $stroke 0 $color,
+        (-$stroke) (-$stroke) 0 $color,
+        (-$stroke) $stroke 0 $color,
+        $stroke (-$stroke) 0 $color,
+        $stroke 0 0 $color,
+        0 $stroke 0 $color,
+        (-$stroke) 0 0 $color,
+        0 (-$stroke) 0 $color;
+}

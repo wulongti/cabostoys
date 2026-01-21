@@ -1,0 +1,315 @@
+//this is the events styles
+@import "../sass/variables.scss";
+
+.eventlist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    &__toggle {
+        border: none;
+        background: none;
+        display: flex;
+        align-items: center;
+        font-size: 1.6rem;
+        font-family: $body-copy;
+        color: $tertiary-color;
+        position: relative;
+        margin-bottom: 5px;
+
+        &::before {
+            content: '';
+            position: absolute;
+            background: $item-fill;
+            width: 18px;
+            height: 18px;
+            z-index: -1;
+            top: 3px;
+            left: 3px;
+        }
+
+        .checked {
+            display: none;
+
+            .hiddenOlds & {
+                display: inline;
+            }
+        }
+
+        .unchecked {
+            display: inline;
+
+            .hiddenOlds & {
+                display: none;
+            }
+        }
+    }
+
+    &__item {
+        display: grid;
+        grid-template-columns: 1fr 1fr auto;
+        grid-template-areas: 'date date admin' 'venue name admin' 'venue cost admin' 'venue url admin';
+        background: $box-fill;
+        border-radius: 12px;
+        padding: 5px;
+        margin-bottom: 15px;
+        overflow: hidden;
+        transition: all 0.5s;
+
+        @media screen and (max-width: 768px) {
+            display: block;
+        }
+
+        &--old {
+            opacity: 0.5;
+
+            .hiddenOlds & {
+                height: 0;
+                opacity: 0;
+                margin: 0;
+                padding: 0;
+            }
+        }
+
+        &.closed {
+            height: 0;
+            opacity: 0;
+            margin: 0;
+            padding: 0;
+        }
+
+        &.locked {
+            pointer-events: none;
+            opacity: 0.75;
+        }
+    }
+
+    &__date {
+        grid-area: date;
+        font-family: $headline-copy;
+        color: $primary-color;
+        font-size: 2rem;
+    }
+
+    &__name {
+        grid-area: name;
+        font-family: $headline-copy;
+        color: $secondary-color;
+        font-size: 2.5rem;
+    }
+
+    &__venue,
+    &__cost,
+    &__url {
+        display: flex;
+        align-items: center;
+
+
+        &_link {
+            text-decoration: underline;
+        }
+    }
+
+    &__venue {
+        grid-area: venue;
+        align-items: start;
+
+        @media screen and (max-width:767px) {
+            align-items: center;
+        }
+
+        &_full {
+            display: block;
+
+            @media screen and (max-width:767px) {
+                display: none;
+            }
+
+            .eventlist__venue_link {
+                color: $primary-color;
+            }
+        }
+
+        &_short {
+            display: none;
+
+            @media screen and (max-width:767px) {
+                display: block;
+            }
+        }
+
+        &-name {
+            font-family: $headline-copy;
+            font-size: 1.8rem;
+        }
+    }
+
+    &__cost {
+        grid-area: cost;
+    }
+
+    &__url {
+        grid-area: url;
+
+        &_link {
+            color: $primary-color;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
+
+    &__edit {
+        background: $box-fill;
+        border-radius: 15px;
+        margin-bottom: 20px;
+        padding: 10px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            'date admin'
+            'name admin'
+            'venue admin'
+            'url admin'
+            'cost admin'
+            'note admin';
+        height: 255px;
+        opacity: 1;
+        transition: all 0.5s;
+
+        &.closed {
+            overflow: hidden;
+            height: 0;
+            opacity: 0;
+            margin: 0;
+            padding: 0;
+        }
+        
+        &_row{
+            display: grid;
+            align-items: center;
+            margin-bottom: 5px;
+            grid-template-columns: 24px 100px auto;
+            grid-row-gap: 5px;
+            grid-column-gap: 5px;
+
+            &--date {
+                grid-area: date;
+                grid-template-columns: 24px 100px auto auto;
+            }
+
+            &--name {
+                grid-area: name;
+
+                &::before {
+                    content: '';
+                    width: 24px;
+                    height: 24px;
+                }
+            }
+
+            &--venue {
+                align-items: start;
+                grid-area: venue;
+                grid-template-areas:
+                    'icon label1 vname vname vname'
+                    'icon label2 vaddr vaddr vaddr'
+                    'icon label3 vcity vstate vzip';
+                grid-template-columns: 24px 100px auto 150px 100px;
+
+                span {
+                    grid-area: icon;
+                }
+
+                label[for=eventVenue] {
+                    grid-area: label1;
+                }
+
+                #eventVenue {
+                    grid-area: vname;
+                }
+
+                label[for=eventAddr] {
+                    grid-area: label2;
+                }
+
+                #eventAddr {
+                    grid-area: vaddr;
+                }
+
+                #eventCity {
+                    grid-area: vcity;
+                }
+
+                #eventState {
+                    grid-area: vstate;
+                }
+                
+                #eventZip {
+                    grid-area: vzip;
+                }
+            }
+
+            &--url {
+                grid-area: url;
+            }
+
+            &--cost {
+                grid-area: cost;
+                grid-template-columns: 24px 100px auto auto;
+            }
+
+            input,
+            select {
+                width: 100%;
+                border: 2px solid $tertiary-color;
+                border-radius: 5px;
+                font-family: $body-copy;
+                color: $tertiary-color;
+                padding: 3px;
+            }
+        }
+
+        &_note {
+            font-size: 1.4rem;
+            text-align: right;
+            
+            strong {
+                color:crimson;
+            }
+        }
+        
+        .required::before {
+            content: '*';
+            color: crimson;
+        }
+
+        &_controls {
+            grid-area: admin;
+            background: $secondary-color;
+            margin-left: 15px;
+            border-radius: 0 15px 15px 0;
+            display: flex;
+            flex-direction: column;
+            padding: 5px;
+
+            @media screen and (max-width: 767px) {
+                flex-direction: row;
+                justify-content: space-around;
+                border-radius: 0 0 15px 15px;
+                margin: 10px 0 0;
+            }
+
+            button {
+                border: none;
+                background: none;
+                color: white;
+                margin-bottom: 15px;
+
+                @media screen and (max-width: 767px) {
+                    margin: 5px;
+                }
+            }
+        }
+    }
+}

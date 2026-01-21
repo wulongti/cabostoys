@@ -1,0 +1,131 @@
+/*!************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[13].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[13].use[3]!./node_modules/next/dist/build/webpack/loaders/resolve-url-loader/index.js??ruleSet[1].rules[13].oneOf[13].use[4]!./node_modules/next/dist/compiled/sass-loader/cjs.js??ruleSet[1].rules[13].oneOf[13].use[5]!./src/app/sass/header.scss ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.header {
+  background-image: url("/images/doodles.svg");
+  background-size: 30%;
+  position: relative;
+}
+.header::before {
+  content: "";
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 15%;
+  background: linear-gradient(180deg, rgba(209, 232, 198, 0) 0%, rgb(209, 232, 198) 100%);
+  bottom: 0;
+}
+.header__logo {
+  position: relative;
+  display: grid;
+  grid-template-areas: "txt1 img txt2";
+  font-family: "Titan One", sans-serif;
+  font-weight: 400;
+  color: white;
+  text-shadow: 3px 3px 0 #8E67AD, -3px -3px 0 #8E67AD, -3px 3px 0 #8E67AD, 3px -3px 0 #8E67AD, 3px 0 0 #8E67AD, 0 3px 0 #8E67AD, -3px 0 0 #8E67AD, 0 -3px 0 #8E67AD;
+  grid-template-columns: auto 175px auto;
+  margin: 0;
+  padding: 0;
+  font-size: 10rem;
+  justify-content: center;
+  align-items: center;
+}
+@media screen and (max-width: 1024px) {
+  .header__logo {
+    grid-template-columns: auto 130px auto;
+    font-size: 7.5rem;
+  }
+}
+@media screen and (max-width: 767px) {
+  .header__logo {
+    grid-template-areas: "img txt1 txt2";
+    grid-template-columns: 80px auto auto;
+    font-size: 4rem;
+  }
+}
+@media screen and (max-width: 767px) {
+  .header__logo.header__logo--home {
+    grid-template-areas: "txt1 txt2" "img img";
+    grid-template-columns: auto auto;
+  }
+}
+.header__logo-img {
+  grid-area: img;
+  display: block;
+  margin: 0 auto;
+}
+@media screen and (max-width: 1024px) {
+  .header__logo-img {
+    width: 130px;
+    height: auto;
+  }
+}
+@media screen and (max-width: 767px) {
+  .header__logo-img {
+    width: 75px;
+  }
+  .header__logo--home .header__logo-img {
+    width: 175px;
+  }
+}
+.header__headline {
+  position: relative;
+  padding: 0 15px;
+  text-align: center;
+  color: #8E67AD;
+}
+@media screen and (max-width: 767px) {
+  .header__headline {
+    font-size: 2rem;
+    display: none;
+  }
+}
+@media screen and (max-width: 767px) {
+  .header__headline--home {
+    display: block;
+  }
+}
+/*!************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[13].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[13].use[3]!./node_modules/next/dist/build/webpack/loaders/resolve-url-loader/index.js??ruleSet[1].rules[13].oneOf[13].use[4]!./node_modules/next/dist/compiled/sass-loader/cjs.js??ruleSet[1].rules[13].oneOf[13].use[5]!./src/app/sass/footer.scss ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.footer__social {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  margin: 0 auto 20px;
+  column-gap: 10px;
+  row-gap: 10px;
+}
+.footer__social_link {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.footer__social_button {
+  display: block;
+  font-family: "Concert One", sans-serif;
+  font-size: 2rem;
+  color: white;
+  background: #6F9F73;
+  padding: 10px 20px;
+  margin: 0 auto;
+  text-align: center;
+  width: -moz-fit-content;
+  width: fit-content;
+  border-radius: 10px;
+}
+.footer__credit {
+  display: flex;
+  justify-content: center;
+  column-gap: 10px;
+  margin: 15px;
+}
+/*!********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[13].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[13].use[3]!./node_modules/next/dist/build/webpack/loaders/resolve-url-loader/index.js??ruleSet[1].rules[13].oneOf[13].use[4]!./node_modules/next/dist/compiled/sass-loader/cjs.js??ruleSet[1].rules[13].oneOf[13].use[5]!./src/app/tos/tos.scss ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.main--tos {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}

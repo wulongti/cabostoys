@@ -1,95 +1,139 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
+import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { getDocs, collection, query, orderBy } from 'firebase/firestore';
+import { db } from './firebase-config';
+import DatePicker from 'react-datepicker';
+import {nestedSort} from './components/helpers';
+import Header from './components/Header';
+import UpcomingItem from './components/upcomingitem';
+import Footer from './components/Footer';
+import Loading from './components/loading';
+import "./sass/content.scss";
 
 export default function Home() {
-  return (
-    <main className={styles.main}>
-      <div className={styles.description}>
-        <p>
-          Get started by editing&nbsp;
-          <code className={styles.code}>src/app/page.tsx</code>
-        </p>
-        <div>
-          <a
-            href="https://vercel.com?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            By{" "}
-            <Image
-              src="/vercel.svg"
-              alt="Vercel Logo"
-              className={styles.vercelLogo}
-              width={100}
-              height={24}
-              priority
-            />
-          </a>
-        </div>
-      </div>
+    const [eventList, setEventList] = useState<any>([]);
+    const eventCollectionRef = collection(db, "events");
+    const [loading, setLoading] = useState<boolean>(false);
 
-      <div className={styles.center}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js Logo"
-          width={180}
-          height={37}
-          priority
-        />
-      </div>
+    //get just the next 3 events that haven't occurred yet
+    const [shortList, setShortList] = useState<any>([]);
+    const [dateList, setDateList] = useState<any>([]);
+    const [startDate, setStartDate] = useState(new Date());
+    const [endDate, setEndDate] = useState(null);
 
-      <div className={styles.grid}>
-        <a
-          href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className={styles.card}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2>
-            Docs <span>-&gt;</span>
-          </h2>
-          <p>Find in-depth information about Next.js features and API.</p>
-        </a>
+    const onChange = (dates:any) => {
+        const [start, end] = dates;
+        setStartDate(start);
+        setEndDate(end);
+    }
 
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className={styles.card}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2>
-            Learn <span>-&gt;</span>
-          </h2>
-          <p>Learn about Next.js in an interactive course with&nbsp;quizzes!</p>
-        </a>
+    const getEventList = async () => {
+        await getDocs(query(eventCollectionRef, orderBy("date")))
+        .then((QuerySnapshot)=>{
+            const newData = QuerySnapshot.docs
+                .map((doc) => ({...doc.data() as {name:string,date:any}, id:doc.id}));
+            setEventList(newData);//compile the shortlist
+            let c = 0;
+            const sl:any = [];
+            const dl:any = [];
+            const now = new Date();
+            if (newData){
+                for (const i in newData) {
+                    const event = newData[i];
+                    dl.push( { date: event.date.toDate(), holidayName: event.name })
+                    if (c < 3) {
+                        const d = new Date(event.date.toDate());
+                        if (d >= now){
+                            sl.push(event);
+                            c++;
+                        }
+                    }
+                }
+            }
+            setDateList(dl);
+            setShortList(sl);
+        })
+        .catch((err)=> {console.error(err)});
+    }
 
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className={styles.card}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2>
-            Templates <span>-&gt;</span>
-          </h2>
-          <p>Explore starter templates for Next.js.</p>
-        </a>
+    useEffect(()=>{
+        getEventList();
+    },[]);
 
-        <a
-          href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className={styles.card}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2>
-            Deploy <span>-&gt;</span>
-          </h2>
-          <p>
-            Instantly deploy your Next.js site to a shareable URL with Vercel.
-          </p>
-        </a>
-      </div>
-    </main>
-  );
+    return (
+        <>
+            <Header />
+            <main className='main main--home'>
+                <section className="upcoming">
+                    <h2 className="upcoming_headline">Upcoming Shows & Events</h2>
+                    {shortList.length > 0 ?
+                    <>
+                        {shortList.map((event: { id: React.Key | null | undefined; name: string; date: any; venue: string; location: any; cost: string; url: string; }) => (
+                            <UpcomingItem
+                                key={event.id}
+                                title = {event.name}
+                                date = {event.date}
+                                venue = {event.venue}
+                                location = {event.location}
+                                cost = {event.cost}
+                                url = {event.url}
+                            />
+                        ))}
+                        <Link className="upcoming_more" href="/events">See All Events</Link>
+                    </>
+                    :
+                        <div className="upcoming_empty">
+                            <h3 className="upcoming_empty-title">No new shows have been booked for the moment but check back soon!</h3>
+                        </div>
+                    }
+                    
+                </section>
+                <section className="calendar">
+                    <DatePicker
+                        selected={startDate}
+                        onChange={onChange}
+                        startDate={startDate}
+                        endDate={endDate}
+                        holidays={dateList}
+                        renderCustomHeader={({
+                            monthDate,
+                            decreaseMonth,
+                            increaseMonth,
+                        }) => (
+                            <div className='calendar__header'>
+                                <button  aria-label="Previous Month" 
+                                    className={"react-datepicker__navigation react-datepicker__navigation--previous"
+                                    }
+                                    onClick={decreaseMonth}
+                                >
+                                    <span className={"react-datepicker__navigation-icon react-datepicker__navigation-icon--previous material-symbols-outlined"}>
+                                        line_start_arrow_notch
+                                    </span>
+                                </button>
+                                <span className="react-datepicker__current-month">
+                                    {monthDate.toLocaleString("en-US", {
+                                    month: "long",
+                                    year: "numeric",
+                                    })}
+                                </span>
+                                <button aria-label="Next Month"
+                                    className={"react-datepicker__navigation react-datepicker__navigation--next material-symbols-outlined" }
+                                    onClick={increaseMonth}
+                                >
+                                    <span className={"react-datepicker__navigation-icon react-datepicker__navigation-icon--next" }>
+                                        line_end_arrow_notch
+                                    </span>
+                                </button>
+                            </div>
+                        )}
+                        selectsRange
+                        inline
+                    />
+                </section>
+            </main>
+            <Footer />
+            <Loading loading={loading} />
+        </>
+    );
 }

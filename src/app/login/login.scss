@@ -1,0 +1,60 @@
+//this is the login styles
+@import "../sass/variables.scss";
+
+.login {
+    max-width: 600px;
+    margin: 20px auto;
+    text-align: center;
+
+    &__headline {
+        font-size: 3rem;
+        color: $primary-color;
+        margin-bottom: 10px;
+    }
+
+    &__button {
+        font-family: $headline-copy;
+        display: block;
+        margin: 0 auto 1rem;
+        width: 100%;
+        max-width: 300px;
+        font-size: 2.5rem;
+        padding: 1.5rem;
+        border: 1px solid black;
+        border-radius: 0.5rem;
+        color: $tertiary-color;
+        box-shadow: inset -3px -3px 5px rgba(0,0,0,0.25);
+        cursor: pointer;
+    }
+
+    &__email {
+        display: none;//hiding this away until I feel like dealing with error handling
+        width: 100%;
+        max-width: 300px;
+        margin: 15px auto;
+
+        label {
+            text-align: left;
+        }
+
+        input {
+            display: block;
+            margin: 0 auto 10px;
+            padding: 10px;
+            width: 100%;
+            max-width: 300px;
+            border: 1px solid black;
+            border-radius: 5px;
+            font-family: $body-copy;
+            font-size: 1.8rem;
+        }
+    }
+
+    .button {
+        display: block;
+        margin: 0 auto 10px;
+        width: 100%;
+        max-width: 300px;
+        font-size: 2.5rem;
+    }
+}
